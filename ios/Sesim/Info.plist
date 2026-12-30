@@ -31,8 +31,6 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSCameraUsageDescription</key>
-	<string>Göz Modu'nda nereye baktığını ve göz kırptığını anlamak için ön kamera gerekir. Görüntü yalnızca telefonunda işlenir; kaydedilmez ve hiçbir yere gönderilmez.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Kendi sesinle kayıt yapmak (Kayıtlarım, Ses Bankası ve Klon Ses) için mikrofon gerekir. Kayıtlar telefonunda kalır; yalnızca sen "Sesimi oluştur" dersen ses modelin eğitilsin diye sunucuya gönderilir.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

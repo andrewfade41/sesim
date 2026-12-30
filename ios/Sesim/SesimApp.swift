@@ -3,7 +3,6 @@ import UIKit
 
 @main
 struct SesimApp: App {
-    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var vm = AppModel()
     /// "acik" (varsayılan), "koyu" ya da "sistem".
     @AppStorage("gorunum") private var appearance = "acik"

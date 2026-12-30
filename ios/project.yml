@@ -56,7 +56,6 @@ targets:
           [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown,
            UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSMicrophoneUsageDescription: "Kendi sesinle kayıt yapmak (Kayıtlarım, Ses Bankası ve Klon Ses) için mikrofon gerekir. Kayıtlar telefonunda kalır; yalnızca sen \"Sesimi oluştur\" dersen ses modelin eğitilsin diye sunucuya gönderilir."
-        NSCameraUsageDescription: "Göz Modu'nda nereye baktığını ve göz kırptığını anlamak için ön kamera gerekir. Görüntü yalnızca telefonunda işlenir; kaydedilmez ve hiçbir yere gönderilmez."
         NSSpeechRecognitionUsageDescription: "Kayıtlarım'a kaydettiğin sese ad önermek için konuşmanın ilk iki kelimesi telefonun üzerinde tanınır; ses hiçbir sunucuya gönderilmez."
         ITSAppUsesNonExemptEncryption: false
         UIFileSharingEnabled: true

@@ -8,7 +8,6 @@ struct SpeakView: View {
     @State private var share: ShareItem?
     @State private var selected: String?
     @State private var lastLength = 0
-    @State private var eyeMode = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -101,12 +100,6 @@ struct SpeakView: View {
         .padding(12)
         .contentShape(Rectangle())
         .onTapGesture { focused = false }
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button { focused = false; eyeMode = true } label: { HStack(spacing: 4) { Image(systemName: "eye"); Text("Göz Modu") } }
-            }
-        }
-        .fullScreenCover(isPresented: $eyeMode) { EyeView() }
         .sheet(item: $share) { s in ShareSheet(items: [s.url]).presentationDetents([.medium, .large]) }
         .confirmationDialog(selected ?? "", isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } }), titleVisibility: .visible) {
             if let p = selected {
