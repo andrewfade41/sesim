@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.22)
+project(SesimOmni LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+
+# omnivoice.cpp (MIT) derle.sh tarafından ayrı derlenir (OMNI_BUILD); burada statik arşivleri bağlarız.
+file(GLOB_RECURSE OMNI_ARCHIVES "${OMNI_BUILD}/*.a")
+if(NOT LIB_NAME)
+  set(LIB_NAME sesim_omni)
+endif()
+add_library(${LIB_NAME} SHARED sesim_omni.cpp)
+target_include_directories(${LIB_NAME} PRIVATE "${OMNI_SOURCE}/src")
+target_compile_definitions(${LIB_NAME} PRIVATE OMNIVOICE_STATIC)
+target_link_libraries(${LIB_NAME} PRIVATE -Wl,--start-group ${OMNI_ARCHIVES} -Wl,--end-group android log)
+target_compile_options(${LIB_NAME} PRIVATE -fvisibility=hidden)
+# Yalnızca JNI sembollerini dışa aç; 16 KB sayfa hizalaması (Google Play şartı)
+target_link_options(${LIB_NAME} PRIVATE -Wl,--exclude-libs,ALL -Wl,-Bsymbolic -Wl,-z,max-page-size=16384)

@@ -1,0 +1,34 @@
+.DS_Store
+# Gizli bilgiler
+imza/
+*.jks
+*.keystore
+keystore.properties
+*.p8
+*.p12
+*.mobileprovision
+.dev.vars
+.env*
+# Kişisel ses kayıtları ve modeller
+*.wav
+*.m4a
+*.zip
+*.onnx
+# Derleme çıktıları ve indirilenler
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.apk
+*.aab
+*.aar
+node_modules/
+.wrangler/
+__pycache__/
+Sesim/native/kaynak/
+Sesim/app/src/main/jniLibs/
+Sesim/app/src/main/assets/model/
+ios/Frameworks/
+ios/indirilen/
+ios/*.xcodeproj/

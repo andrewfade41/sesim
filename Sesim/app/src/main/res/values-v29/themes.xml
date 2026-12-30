@@ -1,0 +1,7 @@
+<resources>
+    <!-- Uygulama kendi koyu temasını çiziyor; sistemin "zorla koyu" dönüşümü kartları okunmaz yapmasın. -->
+    <style name="Theme.Sesim" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

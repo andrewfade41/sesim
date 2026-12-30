@@ -1,0 +1,75 @@
+# Sesim iOS projesi. Xcode projesini üretmek için: cd ios && xcodegen
+name: Sesim
+options:
+  bundleIdPrefix: tr.sesim
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.4.0"
+    CURRENT_PROJECT_VERSION: "9"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "" # kendi Apple ekip kimliğin
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Sesim:
+    type: application
+    platform: iOS
+    supportedDestinations: [iOS]
+    sources:
+      - path: Sesim
+      # Android uygulamasıyla aynı ses modeli ve cümle listesi (tek kaynak)
+      - path: ../Sesim/app/src/main/assets/model
+        type: folder
+        buildPhase: resources
+      - path: ../Sesim/app/src/main/assets/cumleler.txt
+        buildPhase: resources
+    dependencies:
+      - framework: Frameworks/sherpa-onnx.xcframework
+        embed: false
+      - framework: Frameworks/onnxruntime.xcframework
+        embed: false
+      - framework: Frameworks/OmniVoice.xcframework
+        embed: false
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: Accelerate.framework
+      - sdk: libc++.tbd
+    entitlements:
+      path: Sesim/Sesim.entitlements
+      properties:
+        # Klon modeli (1–2 GB) için daha yüksek bellek sınırı
+        com.apple.developer.kernel.increased-memory-limit: true
+    info:
+      path: Sesim/Info.plist
+      properties:
+        CFBundleDisplayName: Sesim
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: tr
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown,
+           UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSMicrophoneUsageDescription: "Kendi sesinle kayıt yapmak (Kayıtlarım, Ses Bankası ve Klon Ses) için mikrofon gerekir. Kayıtlar telefonunda kalır; yalnızca sen \"Sesimi oluştur\" dersen ses modelin eğitilsin diye sunucuya gönderilir."
+        NSCameraUsageDescription: "Göz Modu'nda nereye baktığını ve göz kırptığını anlamak için ön kamera gerekir. Görüntü yalnızca telefonunda işlenir; kaydedilmez ve hiçbir yere gönderilmez."
+        NSSpeechRecognitionUsageDescription: "Kayıtlarım'a kaydettiğin sese ad önermek için konuşmanın ilk iki kelimesi telefonun üzerinde tanınır; ses hiçbir sunucuya gönderilmez."
+        ITSAppUsesNonExemptEncryption: false
+        UIFileSharingEnabled: true
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        LSSupportsOpeningDocumentsInPlace: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tr.sesim.iletisim
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OBJC_BRIDGING_HEADER: ""
+        OTHER_LDFLAGS: ["-lc++"]
+        ENABLE_USER_SCRIPT_SANDBOXING: true
+        # Yalnızca arm64 (Apple Silicon simülatör + gerçek iPhone)
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64

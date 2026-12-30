@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Sesim" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
