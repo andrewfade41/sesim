@@ -35,4 +35,8 @@ Ses modelleri, derlenmiş kütüphaneler ve imza dosyaları depoda yoktur. Derle
 
 Sesim tıbbi bir cihaz değildir; teşhis ya da tedavi amacı taşımaz. Klon Ses yalnızca kişinin kendi sesi ya da açıkça izin verilmiş bir ses için kullanılmalıdır.
 
+## Lisans
+
+Sesim'in kodu [GPL-3.0](LICENSE) ile lisanslıdır: kullanabilir, değiştirebilir ve dağıtabilirsin; dağıttığın sürümün kaynak kodunu da aynı lisansla açman gerekir.
+
 Kullanılan üçüncü taraf bileşenlerin lisansları [`Sesim/README.md`](Sesim/README.md) içindedir. OmniVoice model ağırlıkları yalnızca ticari olmayan kullanıma açıktır.

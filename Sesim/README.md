@@ -37,7 +37,7 @@ Varsayılan ses `fahrettin`'dir. Başka bir hazır ses için `bash scripts/model
 
 ## Lisanslar
 
-- Uygulama kodu: bu proje.
+- Uygulama kodu: [GPL-3.0](../LICENSE).
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx): Apache-2.0.
 - Varsayılan ses Piper `tr_TR-fahrettin-medium`: veri seti CC0 (NabuCasa voice-datasets).
 - espeak-ng verileri: GPL-3.0.
