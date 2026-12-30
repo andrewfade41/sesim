@@ -23,6 +23,10 @@ ALS, MS, felç ya da ses kaybı gibi nedenlerle konuşmakta zorlananlar için ü
 - **Klon Ses:** Birkaç saniyelik kayıttan, telefonda çalışan benzer bir ses üretir.
 - **Göz Modu (deneysel, yalnızca iOS):** Göz kırparak ya da bakarak cümle seçtirir. Yayındaki sürümde yoktur.
 
+## Hedefimiz: diğer diller
+
+Sesim bugün yalnızca Türkçe. Hedefimiz, konuşma güçlüğü yaşayan herkesin kendi dilinde ücretsiz kullanabilmesi için uygulamayı başka dillere de genişletmek. Her yeni dil için arayüz çevirisi, hazır cümleler, ses bankası cümleleri ve o dilde çevrimdışı bir ses gerekiyor. Bir dilin eklenmesine yardım etmek istersen [Issues](https://github.com/andrewfade41/sesim/issues) bölümünden yaz.
+
 ## Klasörler
 
 | Klasör | İçerik |
@@ -63,6 +67,10 @@ People who can no longer speak need a tool that works in their own language, at 
 - **Voice bank:** read at least 145 sentences aloud and have a personal voice model trained from them.
 - **Voice clone:** generate a similar voice on the device from a few seconds of audio, with an explicit consent step.
 - **Eye mode (experimental, iOS only):** choose phrases by blinking or looking. It is not in the App Store version yet.
+
+### Our goal: more languages
+
+Sesim currently supports Turkish only. Our goal is to expand it to other languages, so that anyone with a speech impairment can use it for free in their own language. Each new language needs a translated interface, ready-made phrases, voice bank sentences and an offline voice. If you would like to help add your language, please open an [issue](https://github.com/andrewfade41/sesim/issues).
 
 ### Privacy
 
